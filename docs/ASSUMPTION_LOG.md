@@ -1,6 +1,6 @@
 # Assumption Log
 
-This document records the enterprise assumptions that guide design and implementation decisions for the Ultimate Enterprise AI Trading Platform.
+This document records the enterprise assumptions that guide design and implementation decisions for AIQuantOS.
 
 ## Environment
 - Target Python compatibility: >=3.12. CI will validate both 3.12 and 3.14.

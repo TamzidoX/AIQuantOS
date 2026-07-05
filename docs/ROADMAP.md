@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-This roadmap captures the phased enterprise delivery plan for the Ultimate Enterprise AI Trading Platform.
+This roadmap captures the phased enterprise delivery plan for AIQuantOS.
 
 ## Phase Mapping
 

@@ -1,6 +1,6 @@
 # Database Schema
 
-This document describes the Phase 1 and Phase 2 schema for the AI Trading Platform. The schema is derived from the source-of-truth models in `backend/src/trading_platform/models/core.py`.
+This document describes the Phase 1 and Phase 2 schema for AIQuantOS. The schema is derived from the source-of-truth models in `backend/src/trading_platform/models/core.py`.
 
 ## Entity Relationship Diagram
 

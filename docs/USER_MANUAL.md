@@ -2,7 +2,7 @@
 
 ## Overview
 
-The AI Trading Platform is a browser-based quantitative trading workstation for research, strategy development, backtesting, and paper trading. Live trading is disabled by default.
+AIQuantOS is a browser-based quantitative trading workstation for research, strategy development, backtesting, and paper trading. Live trading is disabled by default.
 
 ## Getting Started
 
@@ -33,4 +33,4 @@ Every trade is automatically logged with entry, exit, strategy, risk/reward, and
 
 ## Footer
 
-© A Project by Tamzid Hossain Patowary — click Developer for biography and links.
+© AIQuantOS by Tamzid Hossain Patowary — click Developer for biography and links.

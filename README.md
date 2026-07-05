@@ -1,9 +1,9 @@
-# Ultimate Enterprise AI Trading Platform
+# AIQuantOS
 
 Production-grade browser-based AI-assisted quantitative trading platform for **research, strategy development, backtesting, and paper trading** (live trading disabled by default).
 
 **Developer:** Tamzid Hossain Patowary  
-**Copyright:** © A Project by Tamzid Hossain Patowary
+**Copyright:** © AIQuantOS by Tamzid Hossain Patowary
 
 ## Enterprise Engineering Team
 

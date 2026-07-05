@@ -1,6 +1,6 @@
 # API Design
 
-REST API (FastAPI) and WebSocket contracts for the AI Trading Platform.
+REST API (FastAPI) and WebSocket contracts for AIQuantOS.
 
 **Base URL:** `/api/v1`  
 **WebSocket Base:** `/ws`  
@@ -34,7 +34,7 @@ Platform health status.
 ```json
 {
   "status": "healthy",
-  "app_name": "AI Trading Platform",
+  "app_name": "AIQuantOS
   "environment": "development",
   "trading_mode": "paper",
   "live_trading_enabled": false,
@@ -72,14 +72,14 @@ Non-sensitive system information.
 **Response 200:**
 ```json
 {
-  "app_name": "AI Trading Platform",
+  "app_name": "AIQuantOS
   "version": "0.1.0",
   "environment": "development",
   "trading_mode": "paper",
   "live_trading_enabled": false,
   "mt5_enabled": false,
   "developer": "Tamzid Hossain Patowary",
-  "copyright": "A Project by Tamzid Hossain Patowary"
+  "copyright": "AIQuantOS by Tamzid Hossain Patowary"
 }
 ```
 

@@ -2,7 +2,7 @@
 
 ## Goal
 
-This architecture document defines the enterprise-grade structure for the Ultimate Enterprise AI Trading Platform. It is designed around modular backend services, a browser-based desktop-like frontend, and phased delivery of trading, strategy, risk, and AI capabilities.
+This architecture document defines the enterprise-grade structure for AIQuantOS. It is designed around modular backend services, a browser-based desktop-like frontend, and phased delivery of trading, strategy, risk, and AI capabilities.
 
 ## Layered Architecture
 
