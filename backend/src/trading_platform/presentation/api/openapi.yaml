@@ -1,0 +1,250 @@
+openapi: 3.0.3
+info:
+  title: AI Trading Platform API
+  version: 0.1.0
+  description: Core API surface for the AI Trading Platform (draft).
+servers:
+  - url: /api/v1
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        display_name:
+          type: string
+        is_active:
+          type: boolean
+
+    Account:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        broker:
+          type: string
+        account_id:
+          type: string
+        currency:
+          type: string
+        mode:
+          type: string
+
+    Instrument:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        symbol:
+          type: string
+        exchange:
+          type: string
+
+    Candle:
+      type: object
+      properties:
+        instrument_id:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tf:
+          type: string
+        open:
+          type: number
+        high:
+          type: number
+        low:
+          type: number
+        close:
+          type: number
+        volume:
+          type: number
+
+    OrderRequest:
+      type: object
+      required: [account_id, instrument_id, side, type, volume]
+      properties:
+        account_id:
+          type: string
+        instrument_id:
+          type: string
+        side:
+          type: string
+        type:
+          type: string
+        price:
+          type: number
+        volume:
+          type: number
+
+paths:
+  /auth/login:
+    post:
+      summary: Login and receive JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: JWT token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+  /users/me:
+    get:
+      summary: Current user profile
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /accounts:
+    post:
+      summary: Create a broker account record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '201':
+          description: Created
+    get:
+      summary: List accounts
+      responses:
+        '200':
+          description: Accounts
+
+  /instruments:
+    get:
+      summary: Search instruments
+      responses:
+        '200':
+          description: Instrument list
+
+  /candles:
+    get:
+      summary: Query candles
+      parameters:
+        - in: query
+          name: instrument_id
+          schema:
+            type: string
+        - in: query
+          name: tf
+          schema:
+            type: string
+        - in: query
+          name: start
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: end
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Candle series
+
+  /orders:
+    post:
+      summary: Place an order (passes through RiskManager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+      responses:
+        '201':
+          description: Order created
+    get:
+      summary: Search orders
+      responses:
+        '200':
+          description: Orders list
+
+  /orders/{order_id}:
+    get:
+      summary: Get order
+      parameters:
+        - in: path
+          name: order_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order details
+
+  /trades/{trade_id}:
+    get:
+      summary: Get trade
+      parameters:
+        - in: path
+          name: trade_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Trade
+
+  /strategies:
+    post:
+      summary: Create or register a strategy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '201':
+          description: Strategy created
+
+  /backtests:
+    post:
+      summary: Start a backtest run
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '202':
+          description: Backtest started
+
+  /journal:
+    get:
+      summary: Query journal entries
+      responses:
+        '200':
+          description: Journal entries

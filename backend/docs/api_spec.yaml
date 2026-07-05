@@ -1,0 +1,101 @@
+openapi: 3.1.0
+info:
+  title: AI Trading Platform API
+  version: '0.1.0'
+  description: OpenAPI v1 - minimal starter spec for trading endpoints
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    OrderRequest:
+      type: object
+      required: [account_id, instrument_id, side, type, volume]
+      properties:
+        account_id:
+          type: string
+          format: uuid
+        instrument_id:
+          type: string
+          format: uuid
+        side:
+          type: string
+          enum: [buy, sell]
+        type:
+          type: string
+          enum: [market, limit]
+        price:
+          type: number
+          nullable: true
+        volume:
+          type: number
+    OrderResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+        placed_at:
+          type: string
+          format: date-time
+    TradeEvent:
+      type: object
+      properties:
+        order_id:
+          type: string
+          format: uuid
+        fill_price:
+          type: number
+        fill_quantity:
+          type: number
+security: [{ bearerAuth: [] }]
+paths:
+  /trading/orders:
+    post:
+      summary: Place an order (pre-trade risk validated)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+      responses:
+        '201':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '400':
+          description: Risk rejected or validation error
+  /trading/orders/{order_id}:
+    get:
+      summary: Retrieve order details
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+  /websocket/events:
+    get:
+      summary: WebSocket endpoint for real-time events
+      description: |
+        Accepts a WebSocket connection and emits events such as `order.update` and `trade.executed`.
+      responses:
+        '101':
+          description: Switching Protocols (WebSocket upgrade)
