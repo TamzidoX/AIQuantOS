@@ -1,4 +1,4 @@
-# AIQuantOS
+# AIQuantOS - The Ultimate Full Automated AI Trading Platform
 
 Production-grade browser-based AI-assisted quantitative trading platform for **research, strategy development, backtesting, and paper trading** (live trading disabled by default).
 
